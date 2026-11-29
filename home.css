@@ -440,8 +440,7 @@ p:last-child {
 }
 
 .achievement-card {
-  min-height: 17rem;
-  padding: 1.45rem;
+  padding: 1.25rem;
 }
 
 .achievement-card:nth-child(2),
@@ -450,7 +449,7 @@ p:last-child {
 }
 
 .achievement-value {
-  margin: 1.75rem 0 0.4rem;
+  margin: 1rem 0 0.35rem;
   color: var(--accent);
   font: 400 3.65rem/1 var(--serif);
 }
@@ -461,7 +460,7 @@ p:last-child {
 }
 
 .achievement-year {
-  margin: 2rem 0 0.9rem;
+  margin: 1rem 0 0.65rem;
   color: var(--accent);
   font: 500 0.82rem/1.4 var(--mono);
 }
@@ -1030,10 +1029,6 @@ a.flagship-link .flagship-cta { border-top: 0; }
   .capability-grid,
   .recognition-list {
     grid-template-columns: 1fr;
-  }
-
-  .achievement-card {
-    min-height: 0;
   }
 
   .recognition-list {
