@@ -2,65 +2,38 @@
   const $ = id => document.getElementById(id);
   const names = {naive:'Seasonal naive', forest:'Random Forest', lstm:'LSTM baseline', attention:'LSTM + attention', regularized:'Regularized LSTM + attention'};
   let data;
-  try {
-    const response = await fetch('assets/hourlens-extract.json');
-    if (!response.ok) throw new Error('Data unavailable');
-    data = await response.json();
-  } catch (e) {
-    document.querySelectorAll('.hl-load').forEach(x => x.textContent = 'The project data could not be loaded. Please open this page through a web server.');
-    return;
+  try {const response=await fetch('assets/hourlens-extract.json');if(!response.ok)throw Error();data=await response.json()}
+  catch(e){document.querySelectorAll('.hl-load').forEach(x=>x.textContent='Project data could not be loaded. Please open the page through a web server.');return}
+  const metric=$('hl-metric'),store=$('hl-store'),day=$('hl-day'),time=$('hl-time'),model=$('hl-model');
+  const fmt=n=>Number(n).toFixed(2);
+  const pastTime=(stamp,lag)=>{const d=new Date(stamp.replace(' ','T')+':00Z');d.setUTCHours(d.getUTCHours()-lag);return d.toISOString().slice(0,16).replace('T',' ')};
+  const shortTime=(stamp,lag)=>{const date=pastTime(stamp,lag);return `${date.slice(5,10)} ${date.slice(11)}`};
+  function showMetric(){const k=metric.value,max=Math.max(...Object.values(data.metrics).map(x=>x[k]))*1.08;$('hl-metric-bars').innerHTML=Object.entries(names).map(([id,name])=>`<div><div class="m-barhead"><span>${name}</span><strong>${data.metrics[id][k].toFixed(4)}</strong></div><div class="m-track"><div style="width:${data.metrics[id][k]/max*100}%"></div></div></div>`).join('')}
+  metric.addEventListener('change',showMetric);showMetric();
+  store.innerHTML=Object.keys(data.series).sort((a,b)=>Number(a)-Number(b)).map(s=>`<option value="${s}">Store ${s}</option>`).join('');
+  model.innerHTML=Object.entries(names).map(([key,name])=>`<option value="${key}">${name}</option>`).join('');model.value='lstm';
+  function updateTimes(){const rows=data.series[store.value].filter(r=>r.time.startsWith(day.value)),old=time.value;time.innerHTML=rows.map(r=>`<option value="${r.time}">${r.time.slice(11)}</option>`).join('');time.value=rows.some(r=>r.time===old)?old:(rows.find(r=>r.time.endsWith('15:00'))?.time||rows[0].time);render()}
+  function render(){
+    const row=data.series[store.value].find(r=>r.time===time.value);if(!row)return;
+    const prediction=row.pred.regularized,error=Math.abs(row.actual-prediction),weights=row.weights,maxWeight=Math.max(...weights),top=weights.indexOf(maxWeight);
+    $('hl-context').innerHTML=`<div><span>Forecast · regularized attention</span><b>${fmt(prediction)}</b></div><div><span>Observed sales</span><b>${fmt(row.actual)}</b></div><div><span>Absolute error</span><b>${fmt(error)}</b></div>`;
+    const maxSales=Math.max(1,...row.history),baseline=142;
+    let hist='<path class="axis" d="M35 142H655"/>';
+    row.history.forEach((value,i)=>{const h=value/maxSales*112,x=37+i*25.5,y=baseline-h,lag=24-i;hist+=`<rect x="${x}" y="${y}" width="17" height="${h}" rx="2" fill="var(--accent)"><title>${pastTime(row.time,lag)}: ${fmt(value)} observed sales</title></rect>`});
+    hist+=`<text x="35" y="166">${shortTime(row.time,24)}</text><text x="345" y="166" text-anchor="middle">${shortTime(row.time,12)}</text><text x="655" y="166" text-anchor="end">${shortTime(row.time,1)}</text><text x="35" y="18">Observed sales · dataset units</text>`;$('hl-history').innerHTML=hist;
+    const relevant=weights.map((weight,i)=>({weight,i})).sort((a,b)=>b.weight-a.weight||a.i-b.i).slice(0,4).sort((a,b)=>a.i-b.i);
+    const arrow='<defs><marker id="hl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="var(--accent)"/></marker></defs>';
+    let connectors='',nodes='';relevant.forEach(({weight,i},j)=>{const y=12+j*69,lag=24-i,topNode=i===top,w=1+5*weight/maxWeight;connectors+=`<path d="M295 ${y+26} C370 ${y+26},385 146,465 146" fill="none" stroke="var(--accent)" stroke-width="${w.toFixed(2)}" opacity=".7" marker-end="url(#hl-arrow)"/>`;nodes+=`<g><rect x="4" y="${y}" width="290" height="52" rx="8" fill="${topNode?'color-mix(in srgb, var(--success) 18%, var(--surface))':`color-mix(in srgb, var(--accent) ${Math.round(10+weight/maxWeight*30)}%, var(--surface))`}" stroke="${topNode?'var(--success)':'var(--line-strong)'}" stroke-width="${topNode?3:1}"/><text x="17" y="${y+21}" class="hl-svg-strong">${shortTime(row.time,lag)} · ${fmt(row.history[i])} sales</text><text x="17" y="${y+41}" class="hl-svg-muted">${(weight*100).toFixed(1)}% attention${topNode?' · highest':''}</text></g>`});
+    $('hl-attention-flow').innerHTML=arrow+connectors+nodes+`<rect x="468" y="108" width="202" height="76" rx="9" fill="var(--surface-raised)" stroke="var(--accent)"/><text x="482" y="130" class="hl-svg-muted">Forecast · ${row.time.slice(11)}</text><text x="482" y="159" class="hl-svg-value">${fmt(prediction)}</text><text x="482" y="176" class="hl-svg-muted">sales · dataset units</text>`;
+    $('hl-mobile-flow').innerHTML=relevant.map(({weight,i})=>`<div class="hl-mobile-node ${i===top?'hl-mobile-top':''}" style="--level:${Math.round(10+weight/maxWeight*30)}%"><strong>${shortTime(row.time,24-i)} · ${fmt(row.history[i])} sales</strong><small>${(weight*100).toFixed(1)}% attention${i===top?' · highest':''}</small></div><div class="hl-mobile-arrow" style="--weight:${(1+5*weight/maxWeight).toFixed(1)}px" aria-hidden="true">↓</div>`).join('')+`<div class="hl-mobile-output"><small>Forecast · ${row.time.slice(11)}</small><strong>${fmt(prediction)} sales</strong></div>`;
+    const recent=weights.slice(-3).reduce((a,b)=>a+b,0),yesterday=weights.slice(0,3).reduce((a,b)=>a+b,0);let insight,action;
+    if(recent>=.45&&recent>=yesterday){insight=`${(recent*100).toFixed(1)}% of attention is on the latest three historical representations.`;action='Review recent sales alongside stock and staff capacity for the upcoming hour.'}
+    else if(yesterday>=.35){insight=`${(yesterday*100).toFixed(1)}% of attention is near the same time on the previous day.`;action='Investigate whether daily trading patterns recur before planning stock or staffing.'}
+    else{insight=`The highest-weighted position is ${shortTime(row.time,24-top)}, with ${(maxWeight*100).toFixed(1)}% of attention; other historical positions also contribute.`;action='Review sales around the highlighted times alongside local events and stock availability.'}
+    $('hl-insight').innerHTML=`<p><strong>Model insight:</strong> ${insight}</p><p><strong>Business implication:</strong> ${action}</p>`;
+    $('hl-heat').innerHTML=weights.map((weight,i)=>{const lag=24-i,label=pastTime(row.time,lag),pct=(weight*100).toFixed(2);return `<button type="button" data-i="${i}" aria-pressed="false" aria-label="${label}, observed sales ${fmt(row.history[i])}, attention ${pct} percent${i===top?', highest weight':''}" title="${label}: ${fmt(row.history[i])} sales; ${pct}% attention" class="${i===top?'hl-highest':''}" style="--level:${Math.round(10+weight/maxWeight*45)}%"><span>${label.slice(5,10)}</span><span>${label.slice(11)}</span><small>${pct}%</small></button>`}).join('');
+    $('hl-detail').textContent='Select an hour to inspect it.';$('hl-heat').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('#hl-heat button').forEach(x=>x.setAttribute('aria-pressed','false'));button.setAttribute('aria-pressed','true');const i=Number(button.dataset.i);$('hl-detail').textContent=`${pastTime(row.time,24-i)}: ${fmt(row.history[i])} observed sales, ${(weights[i]*100).toFixed(2)}% attention.`}));
+    $('hl-comparison').textContent=`${names[model.value]} forecast for ${row.time}: ${fmt(row.pred[model.value])}; observed sales: ${fmt(row.actual)}; absolute error: ${fmt(Math.abs(row.pred[model.value]-row.actual))}. The attention view always uses the regularized model.`;
   }
-  const metric = $('hl-metric'), bars = $('hl-metric-bars');
-  function showMetric() {
-    const key = metric.value;
-    const max = Math.max(...Object.values(data.metrics).map(v => v[key])) * 1.08;
-    bars.innerHTML = Object.entries(names).map(([id,name]) => `<div><div class="m-barhead"><span>${name}</span><strong>${Number(data.metrics[id][key]).toFixed(4)}</strong></div><div class="m-track"><div style="width:${(data.metrics[id][key]/max*100).toFixed(2)}%"></div></div></div>`).join('');
-  }
-  metric.addEventListener('change', showMetric); showMetric();
-  const store = $('hl-store'), model = $('hl-model'), day = $('hl-day'), timestamp = $('hl-time');
-  const stores = Object.keys(data.series).sort((a,b) => Number(a)-Number(b));
-  store.innerHTML = stores.map(s => `<option value="${s}">Store ${s}</option>`).join('');
-  model.innerHTML = Object.entries(names).map(([k,v]) => `<option value="${k}">${v}</option>`).join(''); model.value = 'lstm';
-  const fmt = value => Number(value).toFixed(2);
-  const pastTime = (value, lag) => {
-    const d = new Date(value.replace(' ', 'T') + ':00Z');
-    d.setUTCHours(d.getUTCHours()-lag);
-    return d.toISOString().slice(0,16).replace('T',' ');
-  };
-  const diffText = (actual,pred) => Math.abs(pred-actual) < 0.00005 ? 'matched observed sales' : pred < actual ? 'underpredicted observed sales' : 'overpredicted observed sales';
-  function buildPath(values,max) {return values.map((v,i) => `${i?'L':'M'}${(55+i*(500/23)).toFixed(2)} ${(185-v/max*150).toFixed(2)}`).join(' ')}
-  function chart() {
-    const rows = data.series[store.value].filter(r => r.time.startsWith(day.value)); if (!rows.length) return;
-    const actual = rows.map(r=>r.actual), pred = rows.map(r=>r.pred[model.value]);
-    const max = Math.max(1,...actual,...pred)*1.12, y = n => 185-n/max*150;
-    let lines = ''; for (let i=0;i<=4;i++) {const v=max*i/4;lines+=`<path class="axis" d="M55 ${y(v)}H555"/><text x="45" y="${y(v)+4}" text-anchor="end">${v.toFixed(1)}</text>`}
-    let xlabels=''; [0,6,12,18,23].forEach(i=>{xlabels+=`<text x="${55+i*(500/23)}" y="210" text-anchor="middle">${String(i).padStart(2,'0')}:00</text>`});
-    $('hl-forecast').innerHTML=`${lines}<path class="actual" d="${buildPath(actual,max)}"/><path class="pred" d="${buildPath(pred,max)}"/>${xlabels}<text x="55" y="18">Sales quantity (dataset units)</text>`;
-    const mae=rows.reduce((s,r)=>s+Math.abs(r.actual-r.pred[model.value]),0)/rows.length;
-    const peak=rows.reduce((best,r)=>r.actual>best.actual?r:best);
-    const largest=rows.reduce((best,r)=>Math.abs(r.actual-r.pred[model.value])>Math.abs(best.actual-best.pred[model.value])?r:best);
-    const a=largest.actual, p=largest.pred[model.value], direction=diffText(a,p);
-    const implication = p<a ? 'If plans relied on this estimate, insufficient stock or staff could be a concern.' : p>a ? 'If plans relied on this estimate, excess stock or capacity could be a concern.' : 'This hour’s estimate matched observed sales.';
-    $('hl-forecast-summary').textContent=`${names[model.value]} · store ${store.value} · ${day.value} · ${rows.length} hours · MAE ${mae.toFixed(3)} dataset units.`;
-    $('hl-forecast-insight').innerHTML=`<strong>Largest gap: ${largest.time}</strong><div class="hl-metrics"><div><span>Observed sales</span><b>${fmt(a)}</b></div><div><span>Predicted sales</span><b>${fmt(p)}</b></div><div><span>Absolute error</span><b>${fmt(Math.abs(p-a))}</b></div></div><p>The model ${direction} at the largest gap. ${implication} These are possible implications, not observed outcomes.</p><p>The day’s highest observed sales were ${fmt(peak.actual)} at ${peak.time}; the model estimated ${fmt(peak.pred[model.value])} at that hour. Values are in dataset units.</p>`;
-    populateTimes(rows);
-  }
-  function populateTimes(rows) {
-    const selected=timestamp.value; timestamp.innerHTML=rows.map(r=>`<option value="${r.time}">${r.time}</option>`).join('');
-    timestamp.value=rows.some(r=>r.time===selected)?selected:(rows.find(r=>r.time.endsWith('12:00'))?.time||rows[0].time); showAttention();
-  }
-  function showAttention() {
-    const row=data.series[store.value].find(r=>r.time===timestamp.value); if(!row)return;
-    const heat=$('hl-heat'), maxWeight=Math.max(...row.weights), maxIndex=row.weights.indexOf(maxWeight), topLag=24-maxIndex, topTime=pastTime(row.time,topLag);
-    const reg=row.pred.regularized, error=Math.abs(row.actual-reg);
-    $('hl-attention-context').innerHTML=`<div><span>Store · forecast time</span><b>${store.value} · ${row.time}</b></div><div><span>Regularized attention forecast</span><b>${fmt(reg)}</b></div><div><span>Observed sales</span><b>${fmt(row.actual)}</b></div><div><span>Absolute error</span><b>${fmt(error)}</b></div>`;
-    heat.innerHTML=row.weights.map((weight,i)=>{const lag=24-i, time=pastTime(row.time,lag), percent=(weight*100).toFixed(2), top=i===maxIndex;return `<button type="button" data-lag="${lag}" data-weight="${weight}" data-time="${time}" aria-pressed="false" aria-label="${time}, ${lag} hours before forecast, attention weight ${percent} percent${top?', highest weight':''}" title="${time} · t−${lag} · ${percent}%${top?' · highest weight':''}" class="${top?'hl-highest':''}" style="--level:${Math.min(75,Math.round(15+weight*350))}%"><span>${time.slice(5,10)}</span><span>${time.slice(11)}</span><small>t−${lag}</small></button>`}).join('');
-    $('hl-attention-top').innerHTML=`<strong>Highest weight: ${topTime} (t−${topLag}) · ${(maxWeight*100).toFixed(2)}%</strong><p>This internal representation received the most weight for the selected forecast. Review sales around that time and compare with promotions, stock or local events before drawing conclusions.</p>`;
-    $('hl-attention-detail').textContent=`Select any past hour to see its timestamp and weight. The regularized model ${diffText(row.actual,reg)} at the selected forecast time.`;
-    heat.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{heat.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');$('hl-attention-detail').textContent=`${b.dataset.time} was ${b.dataset.lag} hour(s) before the forecast (t−${b.dataset.lag}). Its internal representation received ${(Number(b.dataset.weight)*100).toFixed(2)}% of the attention weight.`}));
-  }
-  [store,model,day].forEach(x=>x.addEventListener('change',chart)); timestamp.addEventListener('change',showAttention); chart();
-  const profile=data.hour_profile, profileMax=Math.max(...profile)*1.1;
-  $('hl-profile').innerHTML=profile.map((v,i)=>`<rect x="${30+i*21}" y="${160-v/profileMax*130}" width="14" height="${v/profileMax*130}" rx="2" fill="var(--accent)"/>`).join('')+'<path class="axis" d="M25 160H545"/><text x="30" y="185">00:00</text><text x="270" y="185" text-anchor="middle">12:00</text><text x="535" y="185" text-anchor="end">23:00</text><text x="30" y="20">Average sales quantity per store-hour</text>';
-  document.querySelectorAll('.hl-load').forEach(x=>x.remove());
+  [store,day].forEach(x=>x.addEventListener('change',updateTimes));[time,model].forEach(x=>x.addEventListener('change',render));updateTimes();document.querySelectorAll('.hl-load').forEach(x=>x.remove());
 })();
