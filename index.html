@@ -1,598 +1,444 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="dark">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1f1b28" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#211d2b" />
     <meta
       name="description"
-      content="Portfolio website for Dira Amanda Sabrina, a data scientist with experience in machine learning, analytics, and business intelligence."
+      content="Dira Amanda Sabrina is a data scientist, machine learning engineer and applied AI professional with 4+ years of enterprise analytics experience."
     />
-    <title>dira portfolio</title>
-    <link rel="icon" type="image/gif" href="https://64.media.tumblr.com/tumblr_ll7x3bnod91qi6qow.gif" />
+    <meta property="og:title" content="Dira Amanda Sabrina — Data Science, ML Engineering & Applied AI" />
+    <meta
+      property="og:description"
+      content="Enterprise analytics experience, machine learning systems and evidence-led data science projects."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://amandasbrn.github.io/" />
+    <title>Dira Amanda Sabrina — Data Science, ML Engineering &amp; Applied AI</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Outfit:wght@300;400;500;600&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=20260928f" />
+    <script>
+      try {
+        const savedTheme = window.localStorage.getItem("theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (error) {
+        // The dark theme in the document remains the accessible default.
+      }
+    </script>
+    <link rel="stylesheet" href="home.css?v=20261129" />
+    <script src="home.js?v=20261129" defer></script>
   </head>
   <body>
-    <div class="page-shell">
-      <header class="site-header" id="top">
-        <div class="header-spacer" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to main content</a>
 
-        <div class="social-links" aria-label="Contact Links">
-          <a
-            class="social-link"
-            href="https://www.linkedin.com/in/dirasabrina/"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="LinkedIn"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M6.94 8.5A1.56 1.56 0 1 1 6.94 5.38a1.56 1.56 0 0 1 0 3.12ZM5.6 18.4V10h2.68v8.4H5.6Zm4.37 0V10h2.57v1.15h.04c.36-.68 1.23-1.4 2.53-1.4 2.7 0 3.2 1.78 3.2 4.1v4.55h-2.68v-4.03c0-.96-.02-2.2-1.34-2.2-1.34 0-1.55 1.04-1.55 2.12v4.11H9.97Z"
-                fill="currentColor"
-              />
-            </svg>
-          </a>
-          <a
-            class="social-link"
-            href="https://github.com/amandasbrn"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M12 2C6.48 2 2 6.6 2 12.27c0 4.54 2.87 8.39 6.84 9.75.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.09 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.27 9.27 0 0 1 12 6.84c.85 0 1.7.12 2.5.35 1.9-1.32 2.74-1.05 2.74-1.05.56 1.42.21 2.47.11 2.73.64.72 1.03 1.63 1.03 2.75 0 3.96-2.34 4.82-4.57 5.08.36.32.68.95.68 1.92 0 1.39-.01 2.5-.01 2.84 0 .27.18.6.69.49A10.05 10.05 0 0 0 22 12.27C22 6.6 17.52 2 12 2Z"
-                fill="currentColor"
-              />
-            </svg>
-          </a>
-          <a class="social-link" href="mailto:dirasabrina@gmail.com" aria-label="Email">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M3 6.75A1.75 1.75 0 0 1 4.75 5h14.5A1.75 1.75 0 0 1 21 6.75v10.5A1.75 1.75 0 0 1 19.25 19H4.75A1.75 1.75 0 0 1 3 17.25V6.75Zm1.68-.25 7.32 5.75 7.32-5.75H4.68Zm14.82 11V8.08l-7.04 5.53a.75.75 0 0 1-.92 0L4.5 8.08v9.42h15Z"
-                fill="currentColor"
-              />
-            </svg>
-          </a>
-          <a
-            class="resume-link"
-            href="https://drive.google.com/file/d/1Cm3nVXcd_49Ez_5twRxocWpLTumkwZ2S/view?usp=sharing"
-            target="_blank"
-            rel="noreferrer"
-          >
-            📥 Resume
-          </a>
-          <button
-            class="theme-toggle"
-            id="theme-toggle"
-            type="button"
-            aria-label="Switch to light mode"
-            aria-pressed="true"
-          >
-            <span class="theme-toggle-track-icon" aria-hidden="true">☀</span>
-            <span class="theme-toggle-thumb" aria-hidden="true">
-              <span class="theme-toggle-thumb-icon">☾</span>
-            </span>
-          </button>
-        </div>
-      </header>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="#top" aria-label="Dira Amanda Sabrina, home">dira.</a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#work">Work</a>
+          <a href="#projects">Projects</a>
+          <a href="#journey">Experience</a>
+          <a href="#capabilities">Tech stack</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch to light mode"
+          aria-pressed="true"
+        >
+          <span class="theme-icon" aria-hidden="true">☀</span>
+          <span class="theme-label">Light</span>
+        </button>
+      </div>
+    </header>
 
-      <main>
-        <section class="hero section">
-          <div class="hero-copy">
-            <!-- <p class="eyebrow">AI / ML Engineer</p> -->
-            <h1>hi, i'm dira.</h1>
-            <p class="hero-text">
-              Building AI products that hold up outside of notebooks :)
-            </p>
-            <p class="hero-text">Based in JKT/SYD</p>
+    <main id="main">
+      <section class="hero shell" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Data science · Machine learning · Applied AI</p>
+          <h1 id="hero-title">hi, i’m dira.</h1>
+          <p class="hero-statement">I turn complex business problems into data-driven solutions.</p>
+          <p class="hero-intro">
+            I combine 4+ years of enterprise analytics and machine learning experience with a
+            Master of Data Science at the University of Sydney.
+          </p>
 
-            <ul class="stack-icons" aria-label="Tech Stack">
-              <li>
-                <img src="https://skillicons.dev/icons?i=aws&theme=dark" alt="AWS" data-icon="aws" />
-              </li>
-              <li>
-                <img src="https://skillicons.dev/icons?i=azure&theme=dark" alt="Azure" data-icon="azure" />
-              </li>
-              <li>
-                <img src="https://skillicons.dev/icons?i=git&theme=dark" alt="Git" data-icon="git" />
-              </li>
-              <li>
-                <img src="https://skillicons.dev/icons?i=vscode&theme=dark" alt="VS Code" data-icon="vscode" />
-              </li>
-              <li>
-                <img src="https://skillicons.dev/icons?i=py&theme=dark" alt="Python" data-icon="py" />
-              </li>
-              <li>
-                <img src="https://skillicons.dev/icons?i=sklearn&theme=dark" alt="scikit-learn" data-icon="sklearn" />
-              </li>
-              <li>
-                <img src="https://skillicons.dev/icons?i=tensorflow&theme=dark" alt="TensorFlow" data-icon="tensorflow" />
-              </li>
-            </ul>
+          <div class="hero-notes" aria-label="Profile highlights">
+            <span>Australia Awards Scholar</span>
+            <span>Jakarta, Indonesia</span>
           </div>
 
-          <nav class="main-nav tab-nav" aria-label="Content Sections" role="tablist">
-            <button class="tab-button is-active" id="tab-background" type="button" role="tab" aria-selected="true" aria-controls="panel-background" data-tab-target="panel-background">
-              Background
-            </button>
-            <button class="tab-button" id="tab-projects" type="button" role="tab" aria-selected="false" aria-controls="panel-projects" data-tab-target="panel-projects" tabindex="-1">
-              Projects
-            </button>
-            <div class="nav-tooltip-item">
-              <a
-                class="tab-link"
-                href="https://dirasabrina.notion.site/ebd//30831c1fb428807eb568e611c4d1792e"
-                target="_blank"
-                rel="noreferrer"
-                aria-describedby="brag-sheet-tooltip"
-              >
-                Brag sheet
-              </a>
-              <div class="nav-tooltip" id="brag-sheet-tooltip" role="tooltip">
-                <p class="nav-tooltip-text">
-                  a short collection of impact, projects, feedback, and
-                  achievements in one place.
-                </p>
-              </div>
-            </div>
-            <button class="tab-button" id="tab-research" type="button" role="tab" aria-selected="false" aria-controls="panel-research" data-tab-target="panel-research" tabindex="-1">
-              Research/field interest
-            </button>
-          </nav>
-        </section>
+          <div class="button-row">
+            <a class="button button-primary" href="#work">View my work</a>
+            <a
+              class="button button-secondary"
+              href="assets/Dira_Amanda_Sabrina_Resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+            >
+              View résumé
+            </a>
+          </div>
 
-        <div class="tab-panels">
-          <section class="section content-section tab-panel is-active" id="panel-background" role="tabpanel" aria-labelledby="tab-background">
-            <div class="section-heading">
-              <h2>professional background.</h2>
-            </div>
+          <div class="profile-links" aria-label="Profile and contact links">
+            <a href="https://www.linkedin.com/in/dira-amanda/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="https://github.com/amandasbrn" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="mailto:dirasabrina@gmail.com">Email</a>
+          </div>
 
-            <div class="text-list">
-              <article class="list-item">
-                <p class="meta">Nov 2025 – Dec 2025</p>
-                <h3>Project Leader · Industry Experience Program</h3>
-                <p>
-                  Worked with a five-person team to shape a digital marketing strategy for an
-                  Australian health-tech startup, pulling together market reads, brand direction,
-                  and partnership ideas into one clear plan.
-                </p>
-                <ul class="tag-list experience-tools">
-                  <li>Project leadership</li>
-                  <li>Market analysis</li>
-                  <li>Competitor research</li>
-                  <li>Strategy presentation</li>
-                </ul>
-              </article>
-
-              <article class="list-item">
-                <p class="meta">Aug 2024 – May 2025</p>
-                <h3>Machine Learning Engineer · Metrodata</h3>
-                <p>
-                  Spent this chapter building ML systems that had to work in the real world,
-                  from improving a banking profit prediction model to putting together a
-                  SageMaker pipeline for manufacturing quality checks.
-                </p>
-                <ul class="tag-list experience-tools">
-                  <li>Python</li>
-                  <li>AWS SageMaker</li>
-                  <li>Classification (supervised ML)</li>
-                </ul>
-              </article>
-
-              <article class="list-item">
-                <p class="meta">Mar 2021 – Jul 2024</p>
-                <h3>Business Intelligence Consultant · Metrodata</h3>
-                <p>
-                  Built 15+ dashboards across FMCG, banking, manufacturing, and telco, turning
-                  messy reporting needs into something teams could actually use to make decisions.
-                </p>
-                <ul class="tag-list experience-tools">
-                  <li>Power BI</li>
-                  <li>SQL</li>
-                  <li>Excel</li>
-                  <li>Data modeling</li>
-                </ul>
-              </article>
-            </div>
-
-            <div class="section-heading section-subheading">
-              <h2>education.</h2>
-            </div>
-
-            <div class="text-list">
-              <article class="list-item">
-                <p class="meta">Aug 2025 – Present</p>
-                <h3>Master of Data Science · The University of Sydney</h3>
-                <p>
-                  Currently focusing on natural language processing, deep learning, cloud
-                  computing, and the kind of machine learning theory that becomes much more fun
-                  once it turns into something you can actually build.
-                </p>
-              </article>
-
-              <article class="list-item">
-                <p class="meta">2021</p>
-                <h3>Bachelor of Computer Science · Universitas Tarumanagara</h3>
-                <p>
-                  Built my foundation in computer science and business intelligence, and wrapped
-                  it up with an award-winning thesis on air pollution monitoring and forecasting.
-                </p>
-              </article>
-            </div>
-          </section>
-
-          <section class="section content-section tab-panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" hidden>
-            <div class="section-heading">
-              <h2>projects in applied ML/AI.</h2>
-            </div>
-
-            <article class="content-card featured-project">
-              <div class="featured-project-preview" aria-hidden="true">
-                <span>Marketplace</span>
-                <span class="featured-arrow">→</span>
-                <span>FastAPI AI</span>
-                <span class="featured-arrow">→</span>
-                <span>Grounded response</span>
-              </div>
-              <div class="content-card-body featured-project-body">
-                <div class="featured-project-heading">
-                  <p class="meta">Featured · University Capstone · In Progress</p>
-                  <h3>AI-Powered Marketplace Recommendation System</h3>
-                </div>
-                <p>
-                  An end-to-end AI layer for a multi-domain marketplace that helps buyers discover
-                  relevant listings and helps sellers estimate appropriate prices. The system
-                  combines personalised recommendations, comparable-listing price estimation,
-                  semantic-search integration, and evidence-based LLM explanations.
-                </p>
-                <div class="featured-project-footer">
-                  <div class="featured-project-facts" aria-label="Project highlights">
-                    <span><strong>Role</strong> AI/ML Engineer</span>
-                    <span><strong>Pilot scale</strong> 100,000+ rows</span>
-                  </div>
-                  <a class="case-study-link" href="capstone.html">
-                    <span>View case study</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            <div class="list-grid project-grid">
-              <article class="content-card content-card--with-preview">
-                <div class="project-preview-frame">
-                  <img
-                    class="project-preview"
-                    src="assets/hourlens-attention-v2.png"
-                    alt="HourLens attention chart showing demand attention weights across past hours."
-                  />
-                </div>
-                <div class="content-card-body">
-                  <p class="meta">Forecasting</p>
-                  <h3>HourLens Demand Attention</h3>
-                  <p>
-                    A demand forecasting build exploring how attention-based modeling can surface
-                    the time patterns that matter most when predicting what comes next.
-                  </p>
-                  <ul class="tag-list project-tech">
-                    <li>Python</li>
-                    <li>Deep Learning</li>
-                    <li>LSTM</li>
-                    <li>Attention Mechanism</li>
-                    <li>Forecasting</li>
-                  </ul>
-                  <div class="project-links">
-                    <a class="project-link" href="https://github.com/amandasbrn/hourlens-demand-attention" target="_blank" rel="noreferrer">
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path
-                          d="M12 2C6.48 2 2 6.6 2 12.27c0 4.54 2.87 8.39 6.84 9.75.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.09 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.27 9.27 0 0 1 12 6.84c.85 0 1.7.12 2.5.35 1.9-1.32 2.74-1.05 2.74-1.05.56 1.42.21 2.47.11 2.73.64.72 1.03 1.63 1.03 2.75 0 3.96-2.34 4.82-4.57 5.08.36.32.68.95.68 1.92 0 1.39-.01 2.5-.01 2.84 0 .27.18.6.69.49A10.05 10.05 0 0 0 22 12.27C22 6.6 17.52 2 12 2Z"
-                          fill="currentColor"
-                        />
-                      </svg>
-                      <span>View project</span>
-                    </a>
-                    <a
-                      class="project-link"
-                      href="https://www.linkedin.com/posts/dira-amanda_machinelearning-aiengineering-datascience-activity-7475422961005588480-wi1l?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAC51gBABeDvWQr5VdOverwy7MjD6Cgk5-Sc"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path
-                          d="M6.94 8.5A1.56 1.56 0 1 1 6.94 5.38a1.56 1.56 0 0 1 0 3.12ZM5.6 18.4V10h2.68v8.4H5.6Zm4.37 0V10h2.57v1.15h.04c.36-.68 1.23-1.4 2.53-1.4 2.7 0 3.2 1.78 3.2 4.1v4.55h-2.68v-4.03c0-.96-.02-2.2-1.34-2.2-1.34 0-1.55 1.04-1.55 2.12v4.11H9.97Z"
-                          fill="currentColor"
-                        />
-                      </svg>
-                      <span>Read article</span>
-                    </a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="content-card">
-                <div class="content-card-body">
-                  <p class="meta">LLM Research</p>
-                  <h3>Preference-Tuned Study Assistant</h3>
-                  <p>
-                    A study assistant experiment focused on making responses feel more genuinely
-                    helpful, grounded, and aligned with how people actually learn.
-                  </p>
-                  <ul class="tag-list project-tech">
-                    <li>Python</li>
-                    <li>LLM</li>
-                    <li>DPO Preference Tuning</li>
-                  </ul>
-                  <div class="project-links">
-                    <a class="project-link" href="https://github.com/amandasbrn/preference-tuned-study-assistant" target="_blank" rel="noreferrer">
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path
-                          d="M12 2C6.48 2 2 6.6 2 12.27c0 4.54 2.87 8.39 6.84 9.75.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.09 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.27 9.27 0 0 1 12 6.84c.85 0 1.7.12 2.5.35 1.9-1.32 2.74-1.05 2.74-1.05.56 1.42.21 2.47.11 2.73.64.72 1.03 1.63 1.03 2.75 0 3.96-2.34 4.82-4.57 5.08.36.32.68.95.68 1.92 0 1.39-.01 2.5-.01 2.84 0 .27.18.6.69.49A10.05 10.05 0 0 0 22 12.27C22 6.6 17.52 2 12 2Z"
-                          fill="currentColor"
-                        />
-                      </svg>
-                      <span>View project</span>
-                    </a>
-                    <a
-                      class="project-link"
-                      href="https://www.linkedin.com/posts/dira-amanda_i-recently-fine-tuned-a-small-language-model-activity-7483388845946716163-hpVH?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAC51gBABeDvWQr5VdOverwy7MjD6Cgk5-Sc"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path
-                          d="M6.94 8.5A1.56 1.56 0 1 1 6.94 5.38a1.56 1.56 0 0 1 0 3.12ZM5.6 18.4V10h2.68v8.4H5.6Zm4.37 0V10h2.57v1.15h.04c.36-.68 1.23-1.4 2.53-1.4 2.7 0 3.2 1.78 3.2 4.1v4.55h-2.68v-4.03c0-.96-.02-2.2-1.34-2.2-1.34 0-1.55 1.04-1.55 2.12v4.11H9.97Z"
-                          fill="currentColor"
-                        />
-                      </svg>
-                      <span>Read article</span>
-                    </a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="content-card">
-                <div class="content-card-body">
-                  <p class="meta">Agentic AI</p>
-                  <h3>Marketing Decision System for Bank Deposit Prediction</h3>
-                  <p>
-                    A full decision-support flow that combines prediction, rules, and an LLM
-                    explainer so the output feels useful for action, not just interesting on paper.
-                  </p>
-                  <ul class="tag-list project-tech">
-                    <li>Python</li>
-                    <li>scikit-learn</li>
-                    <li>Gemini API</li>
-                    <li>Rule-Based System</li>
-                  </ul>
-                  <a class="project-link" href="https://github.com/amandasbrn/bank-deposit-classif-agent" target="_blank" rel="noreferrer">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path
-                        d="M12 2C6.48 2 2 6.6 2 12.27c0 4.54 2.87 8.39 6.84 9.75.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.09 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.27 9.27 0 0 1 12 6.84c.85 0 1.7.12 2.5.35 1.9-1.32 2.74-1.05 2.74-1.05.56 1.42.21 2.47.11 2.73.64.72 1.03 1.63 1.03 2.75 0 3.96-2.34 4.82-4.57 5.08.36.32.68.95.68 1.92 0 1.39-.01 2.5-.01 2.84 0 .27.18.6.69.49A10.05 10.05 0 0 0 22 12.27C22 6.6 17.52 2 12 2Z"
-                        fill="currentColor"
-                      />
-                    </svg>
-                    <span>View project</span>
-                  </a>
-                </div>
-              </article>
-
-              <article class="content-card">
-                <div class="content-card-body">
-                  <p class="meta">LLM Product</p>
-                  <h3>LLM-Powered Document Summariser</h3>
-                  <p>
-                    A document summariser built to feel closer to a usable product, with LLM
-                    output, cloud services, and backend structure designed with deployment in mind.
-                  </p>
-                  <ul class="tag-list project-tech">
-                    <li>Gemini API</li>
-                    <li>AWS</li>
-                    <li>Python</li>
-                    <li>System Design</li>
-                  </ul>
-                  <a
-                    class="project-link"
-                    href="https://www.linkedin.com/posts/dira-amanda_over-the-past-semester-ive-been-learning-activity-7472254942414778368-ZreU?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAC51gBABeDvWQr5VdOverwy7MjD6Cgk5-Sc"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path
-                        d="M6.94 8.5A1.56 1.56 0 1 1 6.94 5.38a1.56 1.56 0 0 1 0 3.12ZM5.6 18.4V10h2.68v8.4H5.6Zm4.37 0V10h2.57v1.15h.04c.36-.68 1.23-1.4 2.53-1.4 2.7 0 3.2 1.78 3.2 4.1v4.55h-2.68v-4.03c0-.96-.02-2.2-1.34-2.2-1.34 0-1.55 1.04-1.55 2.12v4.11H9.97Z"
-                        fill="currentColor"
-                      />
-                    </svg>
-                    <span>Read article</span>
-                  </a>
-                </div>
-              </article>
-
-              <article class="content-card">
-                <div class="content-card-body">
-                  <p class="meta">Consumer AI</p>
-                  <h3>AI Meal Planner</h3>
-                  <p>
-                    A lightweight AI app that turns whatever ingredients are around into grounded
-                    recipe ideas, with storage built in so the experience feels practical.
-                  </p>
-                  <ul class="tag-list project-tech">
-                    <li>Gemini API</li>
-                    <li>Python</li>
-                    <li>SQLite</li>
-                    <li>App Development</li>
-                  </ul>
-                  <a class="project-link" href="https://github.com/amandasbrn/ai-meal-planner" target="_blank" rel="noreferrer">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path
-                        d="M12 2C6.48 2 2 6.6 2 12.27c0 4.54 2.87 8.39 6.84 9.75.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.09 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.27 9.27 0 0 1 12 6.84c.85 0 1.7.12 2.5.35 1.9-1.32 2.74-1.05 2.74-1.05.56 1.42.21 2.47.11 2.73.64.72 1.03 1.63 1.03 2.75 0 3.96-2.34 4.82-4.57 5.08.36.32.68.95.68 1.92 0 1.39-.01 2.5-.01 2.84 0 .27.18.6.69.49A10.05 10.05 0 0 0 22 12.27C22 6.6 17.52 2 12 2Z"
-                        fill="currentColor"
-                      />
-                    </svg>
-                    <span>View project</span>
-                  </a>
-                </div>
-              </article>
-
-              <article class="content-card">
-                <div class="content-card-body">
-                  <p class="meta">NLP</p>
-                  <h3>Multi-Task LSTM for Text-to-SQL Generation</h3>
-                  <p>
-                    An NLP build where I trained one model to juggle entity tagging and SQL
-                    template prediction at the same time from natural language questions.
-                  </p>
-                  <ul class="tag-list project-tech">
-                    <li>PyTorch</li>
-                    <li>LSTM</li>
-                    <li>NLP</li>
-                    <li>Text-to-SQL</li>
-                  </ul>
-                  <a class="project-link" href="https://github.com/amandasbrn/multitask-lstm-nlp-assignment3" target="_blank" rel="noreferrer">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path
-                        d="M12 2C6.48 2 2 6.6 2 12.27c0 4.54 2.87 8.39 6.84 9.75.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.09 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.27 9.27 0 0 1 12 6.84c.85 0 1.7.12 2.5.35 1.9-1.32 2.74-1.05 2.74-1.05.56 1.42.21 2.47.11 2.73.64.72 1.03 1.63 1.03 2.75 0 3.96-2.34 4.82-4.57 5.08.36.32.68.95.68 1.92 0 1.39-.01 2.5-.01 2.84 0 .27.18.6.69.49A10.05 10.05 0 0 0 22 12.27C22 6.6 17.52 2 12 2Z"
-                        fill="currentColor"
-                      />
-                    </svg>
-                    <span>View project</span>
-                  </a>
-                </div>
-              </article>
-            </div>
-          </section>
-
-          <section class="section content-section tab-panel research-panel" id="panel-research" role="tabpanel" aria-labelledby="tab-research" hidden>
-            <div class="section-heading">
-              <h2>research/field interest.</h2>
-            </div>
-
-            <article class="research-intro">
-              <p class="meta">Research focus</p>
-              <h3>AI that understands people and context.</h3>
-              <p>
-                I am interested in human-centered AI systems that learn from preferences, behaviour,
-                and context to personalise experiences, explain recommendations, and support better
-                decisions, not just build models to improve a benchmark.
-              </p>
-              <div class="research-signature" aria-label="Recurring research theme">
-                <span>User or context</span>
-                <span aria-hidden="true">→</span>
-                <span>Understanding</span>
-                <span aria-hidden="true">→</span>
-                <span>Personalisation or reasoning</span>
-                <span aria-hidden="true">→</span>
-                <span>Decision support</span>
-              </div>
-            </article>
-
-            <div class="research-heading">
-              <p class="meta">Core directions</p>
-              <h3>Three connected areas I want to explore.</h3>
-            </div>
-
-            <div class="research-direction-grid">
-              <article class="research-card">
-                <p class="research-number">01</p>
-                <h3>Human-Centered AI</h3>
-                <p>
-                  Designing useful, understandable AI around human needs, interaction, trust, and
-                  decision-making alongside model performance.
-                </p>
-              </article>
-
-              <article class="research-card">
-                <p class="research-number">02</p>
-                <h3>Personalized and Context-Aware AI</h3>
-                <p>
-                  Building systems that adapt to preferences, previous behaviour, current context,
-                  and available information instead of returning the same output to everyone.
-                </p>
-              </article>
-
-              <article class="research-card">
-                <p class="research-number">03</p>
-                <h3>Multimodal Intelligent Systems</h3>
-                <p>
-                  Combining text, images, behaviour, location, history, and structured data to
-                  understand users and situations more completely.
-                </p>
-              </article>
-            </div>
-
-            <div class="research-heading">
-              <p class="meta">Evidence in my work</p>
-              <h3>The same questions appear across different projects.</h3>
-            </div>
-
-            <div class="research-direction-grid research-proof-grid">
-              <article class="research-card">
-                <p class="meta">Marketplace capstone</p>
-                <h3>Personalised discovery</h3>
-                <p>
-                  Uses interaction history and listing context to rank search candidates, handle
-                  cold starts, and explain results with grounded evidence.
-                </p>
-              </article>
-
-              <article class="research-card">
-                <p class="meta">Study assistant</p>
-                <h3>Preference-aware adaptation</h3>
-                <p>
-                  Uses LoRA, preference optimisation, and human evaluation to shape responses around
-                  how a user prefers to learn.
-                </p>
-              </article>
-
-              <article class="research-card">
-                <p class="meta">BalikAman</p>
-                <h3>Contextual decision support</h3>
-                <p>
-                  Combines journey and environmental signals to recommend routes that consider
-                  safety context, not only distance or travel time.
-                </p>
-              </article>
-            </div>
-
-            <article class="research-current research-current-compact">
-              <div>
-                <p class="meta">Current direction</p>
-                <h3>Understand, adapt, explain, support.</h3>
-                <blockquote>
-                  Human-centered AI with an interest in personalized, context-aware, and multimodal
-                  intelligent systems.
-                </blockquote>
-                <p>
-                  I am keeping the application domain open while I identify a research problem worth
-                  investigating deeply.
-                </p>
-              </div>
-              <ol class="research-ladder">
-                <li>Artificial Intelligence</li>
-                <li>Human-Centered AI</li>
-                <li>Personalized &amp; Context-Aware AI</li>
-                <li>Multimodal Intelligent Systems</li>
-                <li>Future research problem</li>
-              </ol>
-            </article>
-          </section>
-
+          <p class="availability">
+            <span class="availability-dot" aria-hidden="true"></span>
+            Open to Jakarta-based opportunities from January 2027
+          </p>
         </div>
-      </main>
 
-      <footer class="site-footer">
-        <p>Dira Amanda Sabrina</p>
-        <a href="mailto:dirasabrina@gmail.com">dirasabrina@gmail.com</a>
-        <p>© <span id="year"></span></p>
-      </footer>
-    </div>
+        <aside class="hero-aside" aria-label="Professional summary">
+          <p class="aside-label">Experience at a glance</p>
+          <p class="aside-statement">
+            Enterprise consulting experience, advanced technical capability and business context —
+            brought together in one analytical practice.
+          </p>
+          <dl class="hero-facts">
+            <div>
+              <dt>4+</dt>
+              <dd>years in data</dd>
+            </div>
+            <div>
+              <dt>15+</dt>
+              <dd>enterprise dashboards</dd>
+            </div>
+            <div>
+              <dt>4</dt>
+              <dd>industry sectors</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
 
-    <script src="script.js?v=20260928b"></script>
+      <section class="section shell" id="accomplishments" aria-labelledby="accomplishments-title">
+        <div class="section-heading section-heading-split">
+          <div>
+            <p class="eyebrow">Selected accomplishments</p>
+            <h2 id="accomplishments-title">Evidence, not just expertise.</h2>
+          </div>
+          <p>
+            Delivery scale, technical complexity and recognition from professional and academic work.
+          </p>
+        </div>
+
+        <div class="achievement-grid">
+          <article class="achievement-card">
+            <p class="card-label">Business delivery</p>
+            <p class="achievement-value">15+</p>
+            <h3>Enterprise dashboards delivered</h3>
+            <p>Across banking, FMCG, manufacturing and telecommunications.</p>
+          </article>
+          <article class="achievement-card">
+            <p class="card-label">Project complexity</p>
+            <p class="achievement-value">~0.09%</p>
+            <h3>Positive-class prevalence</h3>
+            <p>An extreme class-imbalance challenge in manufacturing defect detection.</p>
+          </article>
+          <article class="achievement-card">
+            <p class="card-label">ML engineering</p>
+            <p class="achievement-value achievement-value-text">Weekly</p>
+            <h3>Model retraining workflow</h3>
+            <p>Designed to support continued quality monitoring as production data changes.</p>
+          </article>
+          <article class="achievement-card">
+            <p class="card-label">Professional recognition</p>
+            <p class="achievement-year">Q3 · 2023</p>
+            <h3>Best Employee, Metrodata</h3>
+            <p>Recognised for client project delivery associated with contract extensions.</p>
+          </article>
+          <article class="achievement-card">
+            <p class="card-label">Academic recognition</p>
+            <p class="achievement-year">2025</p>
+            <h3>Australia Awards Scholar</h3>
+            <p>Australian Government scholarship for postgraduate study at USYD.</p>
+          </article>
+          <article class="achievement-card">
+            <p class="card-label">Leadership</p>
+            <p class="achievement-year">2026</p>
+            <h3>First Place, IDEATHON</h3>
+            <p>Led and presented BalikAman, a contextual route-planning concept.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section shell" id="work" aria-labelledby="work-title">
+        <div class="section-heading section-heading-split">
+          <div>
+            <p class="eyebrow">Selected professional work</p>
+            <h2 id="work-title">From business question to working system.</h2>
+          </div>
+          <p>
+            Anonymised client work, from business questions to practical analytical solutions.
+          </p>
+        </div>
+
+        <div class="work-list">
+          <article class="flagship-card flagship-featured" id="manufacturing-defects"><a class="flagship-link" href="manufacturing-defects.html"><div class="flagship-thumbnail"><span class="flagship-cover-label">Manufacturing · Applied ML</span><svg viewBox="0 0 440 200" role="img" aria-label="Conceptual illustration"><text x="12" y="30" class="strong" text-anchor="start">~0.09%</text><text x="12" y="48" class="" text-anchor="start">Defect prevalence</text><rect x="12" y="65" width="416" height="18" rx="4" fill="var(--muted)" opacity=".5"/><rect x="427.6256" y="65" width=".3744" height="18" fill="var(--coral)"/><path d="M428 84L361 116" stroke="var(--coral)" stroke-dasharray="4 3"/><rect x="270" y="116" width="158" height="36" rx="4" fill="var(--node)" stroke="var(--coral)"/><text x="349" y="139" class="" text-anchor="middle">Rare defects</text><text x="12" y="106" class="" text-anchor="start">99.91% non-defective</text><text x="12" y="178" class="" text-anchor="start">Classification · feature engineering · retraining</text></svg><span class="flagship-cover-caption">Prevalence illustration based on reported data</span></div><div class="flagship-body"><p class="card-label">Manufacturing · Applied ML</p><h3>Manufacturing defect prediction</h3><p>Built and deployed a defect classification model using forecast production conditions. Designed weekly retraining and explored feature engineering for a highly imbalanced quality-control problem.</p><div class="flagship-evidence"><div><strong>~0.09%</strong><span>defective cases</span></div><div><strong>Weekly</strong><span>model retraining</span></div></div><p class="flagship-tags">Classification · SageMaker · MLOps</p><span class="flagship-cta"><span class="button button-primary">Read case study</span></span></div></a></article>
+          <article class="flagship-card" id="discount-optimisation"><a class="flagship-link" href="sales-discount.html"><div class="flagship-thumbnail"><span class="flagship-cover-label">Commercial analytics · Decision science</span><svg viewBox="0 0 440 200" role="img" aria-label="Conceptual illustration"><path class="axis" d="M35 12V170H420"/><path class="axis" stroke-dasharray="4 5" d="M35 40H420"/><path class="axis" stroke-dasharray="4 5" d="M35 80H420"/><path class="axis" stroke-dasharray="4 5" d="M35 120H420"/><polyline class="line" points="35.00,45.56 39.81,44.65 44.62,43.81 49.44,43.04 54.25,42.32 59.06,41.67 63.88,41.08 68.69,40.55 73.50,40.08 78.31,39.68 83.12,39.33 87.94,39.05 92.75,38.84 97.56,38.68 102.38,38.59 107.19,38.56 112.00,38.59 116.81,38.68 121.62,38.84 126.44,39.05 131.25,39.33 136.06,39.68 140.88,40.08 145.69,40.55 150.50,41.08 155.31,41.67 160.12,42.32 164.94,43.04 169.75,43.81 174.56,44.65 179.38,45.56 184.19,46.52 189.00,47.55 193.81,48.64 198.62,49.79 203.44,51.00 208.25,52.28 213.06,53.61 217.88,55.01 222.69,56.48 227.50,58.00 232.31,59.59 237.12,61.24 241.94,62.95 246.75,64.72 251.56,66.56 256.38,68.45 261.19,70.41 266.00,72.44 270.81,74.52 275.62,76.67 280.44,78.88 285.25,81.15 290.06,83.48 294.88,85.88 299.69,88.33 304.50,90.85 309.31,93.44 314.12,96.08 318.94,98.79 323.75,101.56 328.56,104.39 333.38,107.28 338.19,110.24 343.00,113.25 347.81,116.33 352.62,119.48 357.44,122.68 362.25,125.95 367.06,129.28 371.88,132.67 376.69,136.12 381.50,139.64 386.31,143.21 391.12,146.85 395.94,150.56 400.75,154.32 405.56,158.15 410.38,162.04 415.19,165.99 420.00,170.00"/><path d="M107.19 38.56V170" stroke="var(--teal)" stroke-dasharray="4 4"/><circle cx="107.19" cy="38.56" r="5" fill="var(--teal)"/><text x="120" y="24" class="t" text-anchor="start">Optimal decision</text><text x="220" y="192" class="" text-anchor="middle">Discount level</text><text x="10" y="15" class="" text-anchor="start">Profit</text></svg><span class="flagship-cover-caption">Illustrative curve · not client results</span></div><div class="flagship-body"><p class="card-label">Commercial analytics · Decision science</p><h3>Sales discount &amp; profit optimisation</h3><p>Developed a framework to balance estimated demand and profit when recommending wholesaler–product discounts. A public synthetic-data demonstration explores purchasing patterns and compares commercial scenarios.</p><p class="flagship-tags">Random Forest · Regression · SciPy</p><span class="flagship-cta"><span class="button button-primary">Read case study</span></span></div></a></article>
+          <article class="flagship-card" id="marketplace-intelligence"><a class="flagship-link" href="capstone.html"><div class="flagship-thumbnail"><span class="flagship-cover-label">Client capstone · Applied ML</span><svg viewBox="0 0 440 200" role="img" aria-label="Conceptual illustration"><rect x="8" y="8" width="205" height="178" rx="4" fill="var(--node)" /><rect x="227" y="8" width="205" height="178" rx="4" fill="var(--node)" /><text x="110" y="30" class="a" text-anchor="middle">PERSONALISED RANKING</text><text x="330" y="30" class="a" text-anchor="middle">PRICE ESTIMATION</text><rect x="22" y="47" width="34" height="29" rx="4" fill="var(--accent)" opacity="0.8"/><rect x="65" y="51" width="125" height="6" rx="4" fill="var(--muted)" opacity=".7"/><rect x="65" y="64" width="77" height="5" rx="4" fill="var(--muted)" opacity=".3"/><rect x="22" y="88" width="34" height="29" rx="4" fill="var(--accent)" opacity="0.65"/><rect x="65" y="92" width="107" height="6" rx="4" fill="var(--muted)" opacity=".7"/><rect x="65" y="105" width="77" height="5" rx="4" fill="var(--muted)" opacity=".3"/><rect x="22" y="129" width="34" height="29" rx="4" fill="var(--accent)" opacity="0.5"/><rect x="65" y="133" width="89" height="6" rx="4" fill="var(--muted)" opacity=".7"/><rect x="65" y="146" width="77" height="5" rx="4" fill="var(--muted)" opacity=".3"/><circle cx="250" cy="106" r="3" fill="var(--accent)"/><circle cx="260" cy="106" r="3" fill="var(--accent)"/><circle cx="270" cy="106" r="3" fill="var(--accent)"/><circle cx="250" cy="115" r="3" fill="var(--accent)"/><circle cx="260" cy="115" r="3" fill="var(--accent)"/><circle cx="270" cy="115" r="3" fill="var(--accent)"/><circle cx="250" cy="124" r="3" fill="var(--accent)"/><circle cx="260" cy="124" r="3" fill="var(--accent)"/><circle cx="270" cy="124" r="3" fill="var(--accent)"/><circle cx="319" cy="76" r="3" fill="var(--teal)"/><circle cx="329" cy="76" r="3" fill="var(--teal)"/><circle cx="339" cy="76" r="3" fill="var(--teal)"/><circle cx="319" cy="85" r="3" fill="var(--teal)"/><circle cx="329" cy="85" r="3" fill="var(--teal)"/><circle cx="339" cy="85" r="3" fill="var(--teal)"/><circle cx="319" cy="94" r="3" fill="var(--teal)"/><circle cx="329" cy="94" r="3" fill="var(--teal)"/><circle cx="339" cy="94" r="3" fill="var(--teal)"/><circle cx="381" cy="48" r="3" fill="var(--muted)"/><circle cx="391" cy="48" r="3" fill="var(--muted)"/><circle cx="401" cy="48" r="3" fill="var(--muted)"/><circle cx="381" cy="57" r="3" fill="var(--muted)"/><circle cx="391" cy="57" r="3" fill="var(--muted)"/><circle cx="401" cy="57" r="3" fill="var(--muted)"/><circle cx="381" cy="66" r="3" fill="var(--muted)"/><circle cx="391" cy="66" r="3" fill="var(--muted)"/><circle cx="401" cy="66" r="3" fill="var(--muted)"/><path d="M245 153H413" stroke="var(--muted)"/><circle cx="340" cy="153" r="5" fill="var(--teal)"/><text x="329" y="173" class="" text-anchor="middle">Comparable price range</text></svg><span class="flagship-cover-caption">Conceptual recommendation and pricing illustration</span></div><div class="flagship-body"><p class="card-label">Client capstone · Applied ML</p><h3>Marketplace Intelligence</h3><p>Designed and evaluated personalised recommendations and seller price estimates for a client marketplace capstone. Integrated the models through a FastAPI AI layer with comparable-listing guidance.</p><p class="flagship-tags">TF-IDF · Cosine similarity · K-Means · Regression · FastAPI</p><span class="flagship-cta"><span class="button button-primary">Read case study</span></span></div></a></article>
+          <article class="flagship-card" id="enterprise-bi"><a class="flagship-link" href="enterprise-bi.html"><div class="flagship-thumbnail flagship-image"><span class="flagship-cover-label">Enterprise analytics · Consulting</span><img src="assets/bi-sales-overview.png" alt="Aggregated sales overview dashboard with client name censored" loading="lazy"><span class="flagship-cover-caption">Aggregated data · client name censored</span></div><div class="flagship-body"><p class="card-label">Enterprise analytics · Consulting</p><h3>Enterprise BI consulting</h3><p>Worked with stakeholders to translate reporting needs into a Power BI sales dashboard. My contribution covered data modelling, measures, dashboard development, validation and user testing.</p><p class="flagship-tags">Power BI · SQL · Data modelling · Validation</p><span class="flagship-cta"><span class="button button-primary">Read case study</span></span></div></a></article>
+          <article class="flagship-card" id="banking-profit">
+            <div class="flagship-link">
+            <div class="flagship-thumbnail">
+              <span class="flagship-cover-label">Banking · Enterprise deployment</span>
+              <svg viewBox="0 0 440 200" role="img" aria-label="Conceptual workflow showing a regression model being redeployed to an Oracle environment and validated.">
+                <g class="thumb-nodes"><rect x="12" y="62" width="120" height="65" rx="5"/><rect x="160" y="62" width="120" height="65" rx="5"/><rect x="308" y="62" width="120" height="65" rx="5"/></g>
+                <g text-anchor="middle"><text x="72" y="100">Regression</text><text x="220" y="100">Oracle</text><text x="368" y="100">Validation</text></g>
+                <g class="thumb-arrows"><path d="M132 94h23m-7-6 7 6-7 6"/><path d="M280 94h23m-7-6 7 6-7 6"/></g>
+              </svg>
+              <span class="flagship-cover-caption">Conceptual deployment workflow</span>
+            </div>
+            <div class="flagship-body">
+              <p class="card-label">Banking · Predictive analytics · Enterprise deployment</p>
+              <h3>Banking profit prediction</h3>
+              <p>
+                Migrated and redeployed a banking regression model in an on-premises Oracle environment. Worked within enterprise infrastructure constraints and supported model validation.
+              </p>
+              <p class="flagship-tags">Regression · Oracle · OML4Py · model validation</p>
+              <p>No performance figure is published until its metric and evaluation method are verified.</p>
+              <span class="flagship-cta">Case study planned</span>
+            </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section shell" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading section-heading-split">
+          <div>
+            <p class="eyebrow">Selected data science &amp; AI projects</p>
+            <h2 id="projects-title">Research, modelling and engineering.</h2>
+          </div>
+          <p>
+            Academic and independent work selected for analytical depth, individual contribution and
+            relevance to real decisions.
+          </p>
+        </div>
+
+        <div class="project-grid">
+
+          <article class="flagship-card" id="charity-risk">
+            <a class="flagship-link" href="charity-financial-risk.html">
+            <div class="flagship-thumbnail">
+              <span class="flagship-cover-label">Predictive risk analytics</span>
+              <svg viewBox="0 0 440 200" role="img" aria-label="The report states 61 percent recall for deficit cases, with approximately 39 percent missed.">
+                <text x="18" y="45" class="strong">61%</text><text x="18" y="66">Deficit cases identified</text>
+                <rect x="18" y="88" width="404" height="24" rx="5" fill="var(--node)"/>
+                <rect x="18" y="88" width="246.44" height="24" rx="5" fill="var(--accent)"/>
+                <text x="18" y="143">61% identified</text><text x="422" y="143" text-anchor="end">39% missed</text>
+              </svg>
+              <span class="flagship-cover-caption">Reported test recall · rounded</span>
+            </div>
+            <div class="flagship-body">
+              <p class="card-label">Predictive risk analytics</p>
+            <h3>Charity financial risk</h3>
+            <p class="project-subtitle">Imbalanced classification for prioritisation</p>
+            <p>
+              Prepared Australian charity data and built a Random Forest to identify records reporting a financial deficit. The model is intended to support further review; a deficit does not establish bankruptcy.
+            </p>
+            <div class="flagship-evidence"><div><strong>61%</strong><span>recall · deficit cases</span></div><div><strong>0.54</strong><span>Cohen’s Kappa</span></div></div>
+            <span class="flagship-cta"><span class="button button-primary">Read case study</span></span>
+            </div>
+            </a>
+          </article>
+
+          <article class="flagship-card" id="document-ai"><a class="flagship-link" href="aws-document-ai.html"><div class="flagship-thumbnail flagship-image"><span class="flagship-cover-label">Cloud engineering · Applied AI</span><img src="assets/aws-pdf-retrieval-architecture.png" alt="AWS architecture diagram for the PDF retrieval deployment" loading="lazy"><span class="flagship-cover-caption">PDF retrieval deployment · architecture screenshot</span></div><div class="flagship-body"><p class="card-label">Cloud engineering · Applied AI</p><h3>AWS document AI</h3><p>Designed and deployed two AWS document applications: a Gemini-powered PDF summariser and a separate retrieval app. The retrieval workflow uses queues and background workers to process two chunking methods.</p><p class="flagship-tags">AWS · SNS · SQS · Gemini</p><span class="flagship-cta"><span class="button button-primary">Read case study</span></span></div></a></article>
+          <article class="flagship-card" id="astgcn-research">
+            <div class="flagship-link">
+            <div class="flagship-thumbnail">
+              <span class="flagship-cover-label">Deep learning research</span>
+              <svg viewBox="0 0 440 200" role="img" aria-label="Conceptual diagram of connections between delivery regions and forecasting.">
+                <g class="thumb-arrows"><path d="M62 100L150 52 150 148 62 100 150 52M150 52L225 100 150 148M225 100H292"/></g>
+                <g fill="var(--accent)"><circle cx="62" cy="100" r="9"/><circle cx="150" cy="52" r="9"/><circle cx="150" cy="148" r="9"/><circle cx="225" cy="100" r="9"/></g>
+                <g class="thumb-nodes"><rect x="292" y="67" width="130" height="66" rx="5"/></g>
+                <text x="357" y="96" text-anchor="middle">Demand</text><text x="357" y="115" text-anchor="middle">forecasting</text>
+              </svg>
+              <span class="flagship-cover-caption">Conceptual regional connections</span>
+            </div>
+            <div class="flagship-body">
+              <p class="card-label">Deep learning research</p>
+            <h3>Extended ASTGCN</h3>
+            <p class="project-subtitle">Last-mile pickup demand forecasting</p>
+            <p>
+              Implemented multi-head spatial attention to capture different relationships between delivery regions for pickup demand forecasting. Also contributed to architecture ablations as part of the research team.
+            </p>
+            <p class="flagship-cta">Paper submitted to USYD-DLCC 2026; not described as accepted.</p>
+            </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section shell journey-section" id="journey" aria-labelledby="journey-title">
+        <div class="section-heading section-heading-split">
+          <div>
+            <p class="eyebrow">Professional journey</p>
+            <h2 id="journey-title">From insights to intelligent systems.</h2>
+          </div>
+          <p>A progression from enterprise reporting to predictive systems and advanced data science.</p>
+        </div>
+
+        <ol class="timeline">
+          <li>
+            <div class="timeline-date">2021–2024</div>
+            <div class="timeline-copy">
+              <h3>Turning data into insights.</h3>
+              <p class="timeline-role">Business Intelligence Consultant · Metrodata</p>
+              <p>Built decision-ready reporting and analytics across complex enterprise environments.</p>
+            </div>
+          </li>
+          <li>
+            <div class="timeline-date">2024–2025</div>
+            <div class="timeline-copy">
+              <h3>Turning insights into predictions and decisions.</h3>
+              <p class="timeline-role">Machine Learning Engineer · Metrodata</p>
+              <p>Developed, deployed and retrained models for banking, manufacturing and pricing work.</p>
+            </div>
+          </li>
+          <li>
+            <div class="timeline-date">2025–2026</div>
+            <div class="timeline-copy">
+              <h3>Expanding into advanced machine learning.</h3>
+              <p class="timeline-role">Master of Data Science · University of Sydney</p>
+              <p>
+                Deepened work in statistical modelling, deep learning, applied AI and cloud systems;
+                also led a five-person Practera consulting team.
+              </p>
+            </div>
+          </li>
+          <li class="timeline-next">
+            <div class="timeline-date">2027</div>
+            <div class="timeline-copy">
+              <h3>Building the next chapter.</h3>
+              <p class="timeline-role">Data science · ML engineering · Applied AI</p>
+              <p>Bringing enterprise experience and advanced data science to meaningful business problems.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section shell" id="capabilities" aria-labelledby="capabilities-title">
+        <div class="section-heading section-heading-split">
+          <div>
+            <p class="eyebrow">Tech stack</p>
+            <h2 id="capabilities-title">Skills connected to evidence.</h2>
+          </div>
+          <p>Grouped by the problems they help solve, with links back to relevant work.</p>
+        </div>
+
+        <div class="capability-grid">
+          <article class="capability-card">
+            <h3>Data science</h3>
+            <p>Classification, regression, clustering, feature engineering, forecasting and evaluation.</p>
+            <p class="capability-evidence">Evidence: <a href="#manufacturing-defects">defect prediction</a>, <a href="#charity-risk">financial risk</a></p>
+          </article>
+          <article class="capability-card">
+            <h3>Decision science</h3>
+            <p>Demand modelling, pricing analytics, constrained optimisation and decision support.</p>
+            <p class="capability-evidence">Evidence: <a href="#discount-optimisation">discount optimisation</a></p>
+          </article>
+          <article class="capability-card">
+            <h3>Deep learning</h3>
+            <p>PyTorch, LSTM, graph neural networks, ASTGCN, attention mechanisms and NLP.</p>
+            <p class="capability-evidence">Evidence: <a href="#astgcn-research">extended ASTGCN</a></p>
+          </article>
+          <article class="capability-card">
+            <h3>Applied AI</h3>
+            <p>LLMs, RAG, DPO, Hugging Face, LangChain and Gemini API.</p>
+            <p class="capability-evidence">Evidence: <a href="#document-ai">document summariser</a>, <a href="#marketplace-intelligence">marketplace AI</a></p>
+          </article>
+          <article class="capability-card">
+            <h3>ML engineering &amp; cloud</h3>
+            <p>AWS SageMaker, S3, RDS, SNS, SQS, FastAPI, OML4Py and model retraining.</p>
+            <p class="capability-evidence">Evidence: <a href="#manufacturing-defects">SageMaker pipeline</a>, <a href="#banking-profit">Oracle deployment</a></p>
+          </article>
+          <article class="capability-card">
+            <h3>Analytics &amp; consulting</h3>
+            <p>Power BI, SQL, data modelling, KPI development, requirements and stakeholder management.</p>
+            <p class="capability-evidence">Evidence: <a href="#enterprise-bi">enterprise BI consulting</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section shell" id="education" aria-labelledby="education-title">
+        <div class="section-heading section-heading-split">
+          <div>
+            <p class="eyebrow">Education, awards &amp; leadership</p>
+            <h2 id="education-title">The work around the work.</h2>
+          </div>
+          <p>Formal study, recognition and leadership that extend the professional story.</p>
+        </div>
+
+        <div class="recognition-list">
+          <article>
+            <p class="recognition-date">2025–2026</p>
+            <div>
+              <h3>Master of Data Science</h3>
+              <p>University of Sydney · Australia Awards Scholarship</p>
+            </div>
+          </article>
+          <article>
+            <p class="recognition-date">2026</p>
+            <div>
+              <h3>First Place, IDEATHON</h3>
+              <p>Team leader and presenter for BalikAman.</p>
+            </div>
+          </article>
+          <article>
+            <p class="recognition-date">2025</p>
+            <div>
+              <h3>Practera Industry Consulting Program</h3>
+              <p>Led a five-person team delivering strategy for an Australian health-tech startup.</p>
+            </div>
+          </article>
+          <article>
+            <p class="recognition-date">2023</p>
+            <div>
+              <h3>Best Employee, Metrodata</h3>
+              <p>Recognition associated with client project delivery and contract extensions.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="shell contact-inner">
+          <div>
+            <p class="eyebrow">Contact &amp; availability</p>
+            <h2 id="contact-title">Let’s solve something meaningful.</h2>
+            <p>
+              I’m open to Jakarta-based data science, ML engineering, applied AI and analytics
+              consulting opportunities from January 2027.
+            </p>
+          </div>
+          <div class="contact-actions">
+            <a class="button button-primary" href="mailto:dirasabrina@gmail.com">Email me</a>
+            <a class="button button-secondary" href="https://www.linkedin.com/in/dira-amanda/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a class="button button-secondary" href="https://github.com/amandasbrn" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <p>Designed and built by Dira Amanda Sabrina.</p>
+        <p>© <span id="year">2026</span></p>
+      </div>
+    </footer>
   </body>
 </html>
