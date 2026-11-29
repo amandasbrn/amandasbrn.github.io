@@ -2,8 +2,9 @@
   const $ = id => document.getElementById(id);
   const names = {naive:'Seasonal naive', forest:'Random Forest', lstm:'LSTM baseline', attention:'LSTM + attention', regularized:'Regularized LSTM + attention'};
   let data;
-  try {const response=await fetch('assets/hourlens-extract.json');if(!response.ok)throw Error();data=await response.json()}
-  catch(e){document.querySelectorAll('.hl-load').forEach(x=>x.textContent='Project data could not be loaded. Please open the page through a web server.');return}
+  try {const response=await fetch('assets/hourlens-extract.json?v=20261129-2');if(!response.ok)throw Error();data=await response.json()}
+  catch(e){document.querySelectorAll('.hl-load').forEach(x=>x.textContent='The forecast data could not be loaded. Check your connection and reload the page.');return}
+  try {
   const metric=$('hl-metric'),store=$('hl-store'),day=$('hl-day'),time=$('hl-time'),model=$('hl-model');
   const fmt=n=>Number(n).toFixed(2);
   const pastTime=(stamp,lag)=>{const d=new Date(stamp.replace(' ','T')+':00Z');d.setUTCHours(d.getUTCHours()-lag);return d.toISOString().slice(0,16).replace('T',' ')};
@@ -15,6 +16,7 @@
   function updateTimes(){const rows=data.series[store.value].filter(r=>r.time.startsWith(day.value)),old=time.value;time.innerHTML=rows.map(r=>`<option value="${r.time}">${r.time.slice(11)}</option>`).join('');time.value=rows.some(r=>r.time===old)?old:(rows.find(r=>r.time.endsWith('15:00'))?.time||rows[0].time);render()}
   function render(){
     const row=data.series[store.value].find(r=>r.time===time.value);if(!row)return;
+    if (!Array.isArray(row.history) || row.history.length !== 24 || !Array.isArray(row.weights) || row.weights.length !== 24) throw Error('Incomplete forecast data');
     const prediction=row.pred.regularized,error=Math.abs(row.actual-prediction),weights=row.weights,maxWeight=Math.max(...weights),top=weights.indexOf(maxWeight);
     $('hl-context').innerHTML=`<div><span>Forecast · regularized attention</span><b>${fmt(prediction)}</b></div><div><span>Observed sales</span><b>${fmt(row.actual)}</b></div><div><span>Absolute error</span><b>${fmt(error)}</b></div>`;
     const maxSales=Math.max(1,...row.history),baseline=142;
@@ -36,4 +38,8 @@
     $('hl-comparison').textContent=`${names[model.value]} forecast for ${row.time}: ${fmt(row.pred[model.value])}; observed sales: ${fmt(row.actual)}; absolute error: ${fmt(Math.abs(row.pred[model.value]-row.actual))}. The attention view always uses the regularized model.`;
   }
   [store,day].forEach(x=>x.addEventListener('change',updateTimes));[time,model].forEach(x=>x.addEventListener('change',render));updateTimes();document.querySelectorAll('.hl-load').forEach(x=>x.remove());
+  } catch(e) {
+    console.error('HourLens explorer failed to initialise:', e);
+    document.querySelectorAll('.hl-load').forEach(x=>x.textContent='The forecast explorer could not load. Please reload the page to get the latest version.');
+  }
 })();
