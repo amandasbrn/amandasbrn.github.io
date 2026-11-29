@@ -1,6 +1,6 @@
 (() => {
   const examples = {
-    personal: { text: "With consent and usable history: rank by similarity to previous interests.", listings: ["Mirrorless camera", "Camera lens", "Camera tripod"] },
+    personal: { text: "With consent and usable history: rank listings by past interests.", listings: ["Mirrorless camera", "Camera lens", "Camera tripod"] },
     popular: { text: "Without consent or usable history: show globally popular listings.", listings: ["Wireless headphones", "Desk chair", "Smartphone"] },
   };
   const buttons = document.querySelectorAll("[data-mode]");
