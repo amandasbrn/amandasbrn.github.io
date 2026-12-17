@@ -7,7 +7,7 @@ Status: implemented locally; not pushed or deployed
 
 The site now follows an evidence-led, answer-first structure. The homepage leads with role, evidence and four selected projects; separates applied projects from research; and consolidates experience, recognition and skills. Every existing case-study URL now places a result–insight–action summary directly below the hero. The capstone is the reference template: it distinguishes individual and team work, keeps reported evidence qualified, uses one architecture flow, retains the authorised seller screenshot and makes limitations visible beside results.
 
-The charity case and homepage card now use the current résumé figures by explicit user direction. No disputed banking number or unsupported revenue, savings, conversion or causal impact has been added.
+The charity case uses the current résumé figures, while the banking case uses the case-material result, following explicit user direction. No unsupported revenue, savings, conversion or causal impact has been added.
 
 ## Phase A — credibility audit
 
@@ -22,8 +22,8 @@ The charity case and homepage card now use the current résumé figures by expli
 | Manufacturing | Weekly retraining and production classification | both résumé PDFs; `manufacturing-defects.html` | Confidential client workflow | Delivery cadence, not performance | n/a | Confidential | Verified as résumé deliverable; implementation evidence unavailable | Production workflow and weekly retraining; no performance or savings claim |
 | Sales optimisation | 30–43% estimated profit changes | public `amandasbrn/discount-optimization` README / notebook links | Synthetic public simulation | Predicted/simulated profit change | Historical scenario | Synthetic data; random split reported | Verified as reported simulation only; leakage and causal validity unresolved | Kept in detailed page with “simulation, not realised impact” beside it |
 | Sales optimisation | Near-perfect adjusted R² | public repository README | Random Forest quantity model | Adjusted R², incorrectly called accuracy in README | None suitable | Random 80/20 split | Not promoted: leakage-safe comparison unavailable | “near-perfect fit statistic; not prediction accuracy” |
-| Banking | ~85% “accuracy” | both résumé PDFs | Unspecified regression run | Undefined | Unspecified | Unspecified | Unresolved | Withheld from homepage and opening result |
-| Banking | 91.45% test adjusted R² | `banking-profit.html` summary of presentation | Random Forest on transformed net revenue | Adjusted R² | Competing regressions | Test split details unavailable | Not independently reproduced; conflicts with résumé terminology | Detailed supporting evidence only; explicitly not accuracy |
+| Banking | ~85% “accuracy” | both résumé PDFs | Unspecified regression run | Undefined | Unspecified | Unspecified | Superseded for the portfolio by user direction | Not used on the portfolio page |
+| Banking | 91.45% test adjusted R² | `banking-profit.html` summary of presentation | Random Forest on transformed net revenue | Adjusted R² | Competing regressions | Test split details unavailable | Selected for publication by user direction | Homepage and case-study result; explicitly described as model fit, not accuracy |
 | Capstone recommendations | Precision@12 0.488 vs 0.024; Recall@12 0.367 vs 0.010; MAP@12 0.534 vs 0.011 | `capstone.html`; linked `personalized-recommendation-system` notebook | Earlier exploratory evaluation | Top-12 ranking metrics | Popularity | 500 users; later-viewed items + 5,000 sampled unseen candidates reported | Source repository inaccessible; protocol not independently audited | Retained below the fold as “reported exploratory evaluation,” with leakage/transductive caveat |
 | Capstone pricing | 42.8%, 49.6%, 29.9% lower MAE | `capstone.html` | Category Random Forest models | Relative held-out MAE reduction | Category median price | 20% final test reported; absolute errors/counts unavailable | Source outputs inaccessible | Retained below the fold as reported error reduction, not accuracy or commercial gain |
 | Capstone delivery | Recommendation and pricing FastAPI services | `capstone.html`; `assets/capstone-price-suggestion.png` | Client capstone handover | Working capability | n/a | Prototype | Verified from portfolio artefact; private implementation not accessed | Two working services; individual/team responsibilities stated |
@@ -38,11 +38,10 @@ The charity case and homepage card now use the current résumé figures by expli
 
 ### Discrepancies and confirmation required
 
-1. **Banking profit prediction:** confirm what the résumé’s ~85% “accuracy” means and whether it belongs to the same target, split and run as the 91.45% test adjusted R². Adjusted R² must not be described as accuracy.
-2. **Capstone evaluations:** provide the final recommendation notebook/export and pricing evaluation outputs if the exact figures should remain public. The currently linked recommendation repository was inaccessible during the audit.
-3. **Availability:** confirm “Available from January 2027.” It was retained from the existing homepage and redesign brief, not independently verified.
-4. **ASTGCN:** resolve the learning-rate mismatch (paper 0.0001 versus experiment CSVs 0.001) before presenting the head comparison as a definitive benchmark.
-5. **Noisy labels / NMF:** confirm individual contribution and any publishable result before adding a repository or quantitative finding.
+1. **Capstone evaluations:** provide the final recommendation notebook/export and pricing evaluation outputs if the exact figures should remain public. The currently linked recommendation repository was inaccessible during the audit.
+2. **Availability:** confirm “Available from January 2027.” It was retained from the existing homepage and redesign brief, not independently verified.
+3. **ASTGCN:** resolve the learning-rate mismatch (paper 0.0001 versus experiment CSVs 0.001) before presenting the head comparison as a definitive benchmark.
+4. **Noisy labels / NMF:** confirm individual contribution and any publishable result before adding a repository or quantitative finding.
 
 ### Privacy and résumé review
 
@@ -101,7 +100,7 @@ The HourLens prediction explorer, merchant threshold explorer, discount simulati
 - Rewrote the homepage project cards and all 11 case studies in shorter, more direct language.
 - Replaced formal labels and phrases with plain descriptions of the problem, my work, the result and the next step.
 - Kept technical terms where they identify a real method or an important limit.
-- Preserved the published metrics and caveats. The charity page now shows only the current résumé result, following the user’s direction; the banking and ASTGCN conflicts remain visible.
+- Preserved the published metrics and caveats. The charity page shows the current résumé result and the banking page shows the case-material result, following the user’s direction. The ASTGCN setting conflict remains visible.
 - Changed the selected-work heading to “Professional work & client projects” / “Work built for real client problems” so the capstone is not presented as employment.
 
 ## Phase E — QA
